@@ -37,7 +37,7 @@ export function buildMetadata(locale: Locale): Metadata {
     title: site.title,
     description: site.description,
     authors: [{ name: personal.name }],
-    alternates: { canonical: PATHS[locale], languages: PATHS },
+    alternates: { canonical: PATHS[locale], languages: { ...PATHS, "x-default": PATHS.en } },
     icons: {
       icon: [
         { url: `${SEO}/favicon-32x32.png`, sizes: "32x32", type: "image/png" },
